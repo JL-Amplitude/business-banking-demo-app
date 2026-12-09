@@ -1,0 +1,1414 @@
+{
+  "name": "BT Go Demo Tracking Plan",
+  "version": "1.0",
+  "project_id": 929469,
+  "language": "English",
+  "events": [
+    {
+      "name": "Account Activated",
+      "category": "onboarding",
+      "trigger": "Demo account activation after confirmation.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "duration_seconds": "number",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Demo Identity Reset",
+      "category": "application",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "tracking_plan_version": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Demo Opened",
+      "category": "application",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "tracking_plan_version": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Feedback Submitted",
+      "category": "application",
+      "trigger": "In-app controlled synthetic feedback; distinct from native AI Feedback output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "tracking_plan_version": "string",
+        "screen_name": "string",
+        "feedback_text": "string",
+        "feedback_rating": "number",
+        "product_area": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Identity Verification Completed",
+      "category": "onboarding",
+      "trigger": "Document or liveness verification passes.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "step_name": "string",
+        "step_index": "number",
+        "attempt_number": "number",
+        "verification_type": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Identity Verification Failed",
+      "category": "onboarding",
+      "trigger": "Controlled document or liveness failure, with allowlisted error code.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "step_name": "string",
+        "step_index": "number",
+        "attempt_number": "number",
+        "error_code": "string",
+        "recoverable": "boolean",
+        "latency_ms": "number",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id",
+        "error_code"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Login Completed",
+      "category": "application",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "authentication_method": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Onboarding Abandoned",
+      "category": "onboarding",
+      "trigger": "Only explicit observed exits; missing funnel events measure silent drop-off.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "step_name": "string",
+        "step_index": "number",
+        "attempt_number": "number",
+        "exit_reason": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Onboarding Completed",
+      "category": "onboarding",
+      "trigger": "Account signing/confirmation; first event with user_id on existing anonymous device.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "authentication_method": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Onboarding Started",
+      "category": "onboarding",
+      "trigger": "New account CTA; anonymous device.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Onboarding Step Completed",
+      "category": "onboarding",
+      "trigger": "Successful validation and continuation of a step.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "step_name": "string",
+        "step_index": "number",
+        "attempt_number": "number",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id",
+        "step_name",
+        "step_index",
+        "attempt_number"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Onboarding Step Viewed",
+      "category": "onboarding",
+      "trigger": "Each entry or return to an onboarding step.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "step_name": "string",
+        "step_index": "number",
+        "attempt_number": "number",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "onboarding_id",
+        "step_name",
+        "step_index",
+        "attempt_number"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Replay Preference Changed",
+      "category": "application",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "tracking_plan_version": "string",
+        "screen_name": "string",
+        "replay_enabled": "boolean"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Screen Viewed",
+      "category": "application",
+      "trigger": "Semantic screen visit supplementing native autocapture.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "screen_name": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "payment_provider": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "Transfer Abandoned",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "step_name": "string",
+        "exit_reason": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Authentication Completed",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Authentication Failed",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "error_code": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider",
+        "error_code"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Authentication Started",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Beneficiary Selected",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Completed",
+      "category": "payments",
+      "trigger": "Simulated terminal successful outcome, once per attempt.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "transfer_status": "string",
+        "latency_ms": "number",
+        "duration_seconds": "number",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Details Submitted",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Failed",
+      "category": "payments",
+      "trigger": "Submission failed or timed out; timeout status is unknown, not definitive rejection.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "error_code": "string",
+        "recoverable": "boolean",
+        "latency_ms": "number",
+        "transfer_status": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider",
+        "error_code"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Processing Type Selected",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Repeated",
+      "category": "payments",
+      "trigger": "Request to copy an existing payment; subsequent started event has new transfer_id.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Retried",
+      "category": "payments",
+      "trigger": "Retry of same payment intent after a failure; same transfer_id.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "retry_reason": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Review Viewed",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Started",
+      "category": "payments",
+      "trigger": "A new payment intent, including a new intent when repeating an old payment.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Status Checked",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Status Viewed",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "transfer_status": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Submitted",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "Transfer Validation Failed",
+      "category": "payments",
+      "trigger": "Named user action or application state transition.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "error_code": "string",
+        "field_name": "string",
+        "screen_name": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": true,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version",
+        "transfer_id",
+        "attempt_number",
+        "processing_type",
+        "currency",
+        "amount_band",
+        "is_repeat",
+        "network_type",
+        "payment_provider",
+        "error_code"
+      ],
+      "property_rules": {
+        "transfer_id": {
+          "type": "string",
+          "regex": "^[A-Za-z0-9_-]{5,64}$"
+        }
+      }
+    },
+    {
+      "name": "[AI Feedback] Feedback",
+      "category": "ai_feedback",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "feedback_id": "string",
+        "feedback_text": "string",
+        "feedback_source_type": "string",
+        "feedback_source_name": "string",
+        "feedback_timestamp": "string",
+        "feedback_rating": "number",
+        "product_area": "string",
+        "synthetic_theme": "string",
+        "labels_origin": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AI Visibility] Brand Snapshot",
+      "category": "ai_visibility",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "Report ID": "number",
+        "Brand Name": "string",
+        "Company Name": "string",
+        "Is Competitor": "boolean",
+        "Visibility Percentage": "number",
+        "Average Rank": "number",
+        "Total Responses": "number",
+        "Mentioned Responses": "number",
+        "model": "string",
+        "results_origin": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AI Visibility] Competitor Snapshot",
+      "category": "ai_visibility",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "Report ID": "number",
+        "Brand Name": "string",
+        "Company Name": "string",
+        "Is Competitor": "boolean",
+        "Visibility Percentage": "number",
+        "Average Rank": "number",
+        "Total Responses": "number",
+        "Mentioned Responses": "number",
+        "model": "string",
+        "results_origin": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AI Visibility] Topic Snapshot",
+      "category": "ai_visibility",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "Report ID": "number",
+        "Brand Name": "string",
+        "Topic Name": "string",
+        "Visibility Percentage": "number",
+        "Average Rank": "number",
+        "Relevancy": "number",
+        "Citations": "number",
+        "model": "string",
+        "results_origin": "string"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AppsFlyer] Complete Registration",
+      "category": "attribution",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "integration_simulated": "boolean"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AppsFlyer] Install",
+      "category": "attribution",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "onboarding_id": "string",
+        "network_type": "string",
+        "verification_provider": "string",
+        "acquisition_channel": "string",
+        "entry_point": "string",
+        "package_name": "string",
+        "media_source": "string",
+        "campaign": "string",
+        "integration_simulated": "boolean"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[AppsFlyer] Transfer Completed",
+      "category": "attribution",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "transfer_id": "string",
+        "attempt_number": "number",
+        "processing_type": "string",
+        "currency": "string",
+        "amount_band": "string",
+        "is_repeat": "boolean",
+        "beneficiary_type": "string",
+        "network_type": "string",
+        "payment_provider": "string",
+        "integration_simulated": "boolean"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    },
+    {
+      "name": "[Demo AI Visibility] Prompt Evaluated",
+      "category": "ai_visibility",
+      "trigger": "Simulated integration output.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "batch_id": "string",
+        "tracking_plan_version": "string",
+        "prompt": "string",
+        "topic": "string",
+        "model": "string",
+        "response": "string",
+        "brand_mentioned": "boolean",
+        "rank": "number",
+        "brands_mentioned": "array",
+        "citation_urls": "array",
+        "run_timestamp": "string",
+        "Report ID": "number"
+      },
+      "owner": "Demo Solution Engineering",
+      "critical": false,
+      "required_properties": [
+        "demo_data",
+        "data_source",
+        "tracking_plan_version"
+      ],
+      "property_rules": {}
+    }
+  ],
+  "identity_policy": {
+    "anonymous": "Persistent SDK device ID; omit user_id entirely.",
+    "confirmation": "Call setUserId with opaque ID before Onboarding Completed; preserve device ID.",
+    "login": "Use same opaque ID; never email, phone, company tax ID or account number.",
+    "logout": "reset() to clear user ID and rotate device on shared devices.",
+    "new_prospect": "reset() and create a fresh opaque account ID at confirmation."
+  },
+  "privacy_policy": {
+    "never_collect": [
+      "PII",
+      "IBAN",
+      "account balance",
+      "exact payment amount",
+      "payment description",
+      "PIN",
+      "OTP",
+      "document images",
+      "face images",
+      "raw inputs",
+      "network request/response bodies"
+    ],
+    "categorical_replacements": [
+      "amount_band",
+      "error_code",
+      "step_name",
+      "processing_type",
+      "beneficiary_type"
+    ],
+    "replay": "Conservative masking with explicit view blocks and restricted-screen stop/start."
+  },
+  "common_properties": {
+    "demo_data": "boolean; always true",
+    "data_source": "ios_demo or synthetic_backfill",
+    "tracking_plan_version": "1.0",
+    "batch_id": "Only synthetic_backfill",
+    "screen_name": "Static English screen label"
+  },
+  "user_properties": {
+    "demo_data": "boolean",
+    "customer_type": "small_business or sole_trader",
+    "account_role": "owner",
+    "acquisition_channel": "organic, paid_search, paid_social or partner",
+    "cohort_origin": "new_prospect"
+  },
+  "autocapture": {
+    "enabled": [
+      "sessions",
+      "appLifecycles",
+      "screenViews",
+      "elementInteractions",
+      "frustrationInteractions"
+    ],
+    "disabled": [
+      "networkTracking"
+    ],
+    "payload_policy": "Enrichment removes raw text, AX labels and hierarchy; keeps only developer demo.* control IDs, screen context and SDK replay join property.",
+    "remote_overrides": false,
+    "validated_live": "Selector-based UIButton targets used so native element interaction autocapture can observe UIControl actions."
+  },
+  "governance_status": "Observed events and their property types added to main plan on December 9, 2026. Transfer Failed documented and marked official. Shared transfer_id documented with regex validation. Required-field rules below are the local contract; required flags were not globally enabled in Amplitude."
+}

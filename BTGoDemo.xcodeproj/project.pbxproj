@@ -1,0 +1,42 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+A2BF4BF02235E86659A2C1DC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+4CF5C15664F64DC696DC3AA1 = {isa = PBXBuildFile; fileRef = A2BF4BF02235E86659A2C1DC; };
+ADAE051E6B98F2A8D7502F97 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+CAE78FDBA581C35AEEF6573C = {isa = PBXBuildFile; fileRef = ADAE051E6B98F2A8D7502F97; };
+FFA7740E410100F8594F2930 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankingController.swift; sourceTree = "<group>"; };
+821B33200BBB3D09C1A4C0DD = {isa = PBXBuildFile; fileRef = FFA7740E410100F8594F2930; };
+C9F7EB2E7B05EEB5398DBE79 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventPolicy.swift; sourceTree = "<group>"; };
+72F678E9D33AEB5C6715E899 = {isa = PBXBuildFile; fileRef = C9F7EB2E7B05EEB5398DBE79; };
+DFBA7AADE0868074C2861C98 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/App.xcconfig; sourceTree = "<group>"; };
+38A007151ABE87CC01A5B6E9 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = BTGoDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+B7480EC88B7F22D0A4757273 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = BTGoDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+E05FCB614AB36FDEE72EE1F2 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/BTGoDemoUITests.swift; sourceTree = "<group>"; };
+80FAC02A0BD5812E2A00F339 = {isa = PBXBuildFile; fileRef = E05FCB614AB36FDEE72EE1F2; };
+3A2A88DEEFF3D1D23E496597 = {isa = PBXGroup; children = (A2BF4BF02235E86659A2C1DC,ADAE051E6B98F2A8D7502F97,FFA7740E410100F8594F2930,C9F7EB2E7B05EEB5398DBE79); path = BTGoDemo; sourceTree = "<group>"; };
+FBDC4F23F93125BBEEAE800C = {isa = PBXGroup; children = (38A007151ABE87CC01A5B6E9,B7480EC88B7F22D0A4757273); name = Products; sourceTree = "<group>"; };
+B28B7AF69320201D1CF206EB = {isa = PBXGroup; children = (05FAC94380A70241F23780E7,3A2A88DEEFF3D1D23E496597,DFBA7AADE0868074C2861C98,E05FCB614AB36FDEE72EE1F2,FBDC4F23F93125BBEEAE800C); sourceTree = "<group>"; };
+582681C2EAE02B3F3D399C0C = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/amplitude/AmplitudeUnified-Swift.git"; requirement = {kind = exactVersion; version = 0.1.1; }; };
+E55A8CC6397119BC2F346606 = {isa = XCSwiftPackageProductDependency; package = 582681C2EAE02B3F3D399C0C; productName = AmplitudeUnified; };
+ED5515BE9EC5C2E8DC76B514 = {isa = PBXBuildFile; productRef = E55A8CC6397119BC2F346606; };
+BCE16DD0260827ECF338C787 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (4CF5C15664F64DC696DC3AA1,CAE78FDBA581C35AEEF6573C,821B33200BBB3D09C1A4C0DD,72F678E9D33AEB5C6715E899); runOnlyForDeploymentPostprocessing = 0; };
+7561BFB015D8F536760CB671 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (ED5515BE9EC5C2E8DC76B514); runOnlyForDeploymentPostprocessing = 0; };
+05FAC94380A70241F23780E7 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = BTGoDemo/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+CF8A4D27E1C506A7C75A76BE = {isa = PBXBuildFile; fileRef = 05FAC94380A70241F23780E7; };
+0189424A5A60FED329FA868E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (CF8A4D27E1C506A7C75A76BE); runOnlyForDeploymentPostprocessing = 0; };
+9F3002A5D69B22D357A58AA9 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (80FAC02A0BD5812E2A00F339); runOnlyForDeploymentPostprocessing = 0; };
+89E1FD6268CC0F221A2BE178 = {isa = XCBuildConfiguration;  buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;}; name = Debug; };
+E6DE6C99132752C914FEF632 = {isa = XCBuildConfiguration;  buildSettings = {SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; CLANG_ENABLE_MODULES = YES; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";}; name = Release; };
+FBD3510CED826C9DAA696E48 = {isa = XCConfigurationList; buildConfigurations = (89E1FD6268CC0F221A2BE178,E6DE6C99132752C914FEF632); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+E9B2E96ABC5F6856F2BE79CF = {isa = XCBuildConfiguration; baseConfigurationReference = DFBA7AADE0868074C2861C98; buildSettings = {SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;}; name = Debug; };
+5A8C91857F674E16E2724F47 = {isa = XCBuildConfiguration; baseConfigurationReference = DFBA7AADE0868074C2861C98; buildSettings = {SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";}; name = Release; };
+3ADB3100893F0122E432328D = {isa = XCConfigurationList; buildConfigurations = (E9B2E96ABC5F6856F2BE79CF,5A8C91857F674E16E2724F47); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+FCB48D8F88BCDB0ED9FADFD7 = {isa = XCBuildConfiguration;  buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.amplitude.demo.btgo.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; TEST_TARGET_NAME = BTGoDemo; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;}; name = Debug; };
+942EEBBACD6C88CAE7F29B29 = {isa = XCBuildConfiguration;  buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.amplitude.demo.btgo.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; TEST_TARGET_NAME = BTGoDemo; TARGETED_DEVICE_FAMILY = 1; CODE_SIGN_STYLE = Automatic; SWIFT_OPTIMIZATION_LEVEL = "-O"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";}; name = Release; };
+57950A58A4374066B2AF45DD = {isa = XCConfigurationList; buildConfigurations = (FCB48D8F88BCDB0ED9FADFD7,942EEBBACD6C88CAE7F29B29); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+0E8A3AD980EC179856012B7E = {isa = PBXNativeTarget; buildConfigurationList = 3ADB3100893F0122E432328D; buildPhases = (BCE16DD0260827ECF338C787,7561BFB015D8F536760CB671,0189424A5A60FED329FA868E); buildRules = (); dependencies = (); name = BTGoDemo; packageProductDependencies = (E55A8CC6397119BC2F346606); productName = BTGoDemo; productReference = 38A007151ABE87CC01A5B6E9; productType = "com.apple.product-type.application"; };
+D799BAE6088A90139B415FCC = {isa = PBXContainerItemProxy; containerPortal = 98F54143AB4E86B28C3AFEE0; proxyType = 1; remoteGlobalIDString = 0E8A3AD980EC179856012B7E; remoteInfo = BTGoDemo; };
+E9FAD0C6CD43534327C0AF90 = {isa = PBXTargetDependency; target = 0E8A3AD980EC179856012B7E; targetProxy = D799BAE6088A90139B415FCC; };
+0A06C5E2DA34E686D888A695 = {isa = PBXNativeTarget; buildConfigurationList = 57950A58A4374066B2AF45DD; buildPhases = (9F3002A5D69B22D357A58AA9); buildRules = (); dependencies = (E9FAD0C6CD43534327C0AF90); name = BTGoDemoUITests; productName = BTGoDemoUITests; productReference = B7480EC88B7F22D0A4757273; productType = "com.apple.product-type.bundle.ui-testing"; };
+98F54143AB4E86B28C3AFEE0 = {isa = PBXProject; attributes = {LastUpgradeCheck = 2620; BuildIndependentTargetsInParallel = YES; }; buildConfigurationList = FBD3510CED826C9DAA696E48; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = B28B7AF69320201D1CF206EB; packageReferences = (582681C2EAE02B3F3D399C0C); productRefGroup = FBDC4F23F93125BBEEAE800C; projectDirPath = ""; projectRoot = ""; targets = (0E8A3AD980EC179856012B7E,0A06C5E2DA34E686D888A695); };
+}; rootObject = 98F54143AB4E86B28C3AFEE0; }

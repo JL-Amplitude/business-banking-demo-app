@@ -1,0 +1,46 @@
+{
+  "prepared_on": "2026-12-09",
+  "synthetic_backfill_events": 144792,
+  "accepted_batches": 146,
+  "date_window": [
+    "2026-10-25",
+    "2026-12-08"
+  ],
+  "sdk": "AmplitudeUnified 0.1.1",
+  "xcode": "26.2",
+  "simulator": "iPhone 17 Pro / iOS 26.2",
+  "ui_tests": [
+    "onboarding_glare_recovery",
+    "transfer_timeout_retry_repeat",
+    "privacy_controls",
+    "live_sdk_smoke"
+  ],
+  "privacy_policy_checks": "passed",
+  "remote_validation": {
+    "onboarding_funnel": [
+      1464,
+      1333,
+      1196,
+      994
+    ],
+    "payment_intent_funnel": [
+      4859,
+      4859,
+      4594,
+      4594,
+      4231,
+      4129
+    ],
+    "native_replays_seen": 4,
+    "replay_masking": "visually verified payment details",
+    "native_feedback_insights_seen": 23,
+    "native_ai_visibility": "English Romania report completed"
+  },
+  "dashboard": "https://app.amplitude.com/analytics/jl-btgo-demo/dashboard/dzohdlox",
+  "limitations": [
+    "Historical events do not reconstruct replay recordings.",
+    "Full feedback corpus is in Analytics and CSV; native AI Feedback analyzed a pasted sample.",
+    "Wave entitlement and native replay agent restrictions apply.",
+    "Physical-device signing and execution were not tested."
+  ]
+}

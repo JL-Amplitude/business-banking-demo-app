@@ -1,0 +1,12 @@
+.DS_Store
+Config/Secrets.xcconfig
+.env
+.env.*
+!.env.example
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+Data/
+*.xcresult
+*.log

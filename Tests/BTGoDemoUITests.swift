@@ -93,3 +93,122 @@ final class BTGoDemoUITests: XCTestCase {
     }
 
 }
+
+/// Invoked only by replaybot.sh. Normal test runs skip this live-data generator.
+final class BTGoReplayBotTests: XCTestCase {
+    private struct Actor: Decodable {
+        let persona: String
+        let scenario: String
+        let deviceID: String
+        let userID: String
+        let experimentMode: String
+    }
+    private struct Plan: Decodable {
+        let runID: String
+        let actors: [Actor]
+        let pauseSeconds: Double
+        let settleSeconds: Double
+    }
+    private var app: XCUIApplication!
+    private var pauseSeconds = 1.0
+    private func pause(_ multiplier: Double = 1) {
+        RunLoop.current.run(until: Date().addingTimeInterval(pauseSeconds * multiplier))
+    }
+    private func tap(_ text: String) {
+        let element = app.buttons[text].firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 12), "Missing action: " + text)
+        for _ in 0..<12 { if element.isHittable { break }; app.swipeUp() }
+        XCTAssertTrue(element.isHittable, "Action not visible: " + text)
+        element.tap(); pause()
+    }
+    private func attach(_ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+    }
+    private func transfer(_ scenario: String) {
+        tap("Pay"); tap("Demo Studio SRL"); tap("Review payment"); pause(2)
+        tap("Sign payment"); tap("Confirm demo authentication")
+        if scenario.contains("timeout") {
+            XCTAssertTrue(app.staticTexts["Payment status pending"].exists)
+            pause(4); attach("Pending payment status")
+            if scenario == "transfer_timeout_abandon" {
+                tap("Leave payment"); return
+            }
+            tap("Check payment status"); pause(3)
+            tap("Retry demo payment"); tap("Review payment"); tap("Sign payment"); tap("Confirm demo authentication")
+        }
+        XCTAssertTrue(app.staticTexts["Payment processed"].exists)
+        pause(2)
+        if scenario == "transfer_repeat" {
+            tap("Go to payments"); tap("Latest demo payment"); pause(2)
+            tap("Repeat payment"); tap("Review payment"); tap("Sign payment"); tap("Confirm demo authentication")
+            XCTAssertTrue(app.staticTexts["Payment processed"].exists)
+        }
+    }
+    func testGenerateSessions() throws {
+        guard let raw = ProcessInfo.processInfo.environment["BTGO_REPLAY_BOT_CONFIG_JSON"], let data = raw.data(using: .utf8) else {
+            throw XCTSkip("Live replay bot runs only through replaybot.sh.")
+        }
+        let plan = try JSONDecoder().decode(Plan.self, from: data)
+        continueAfterFailure = false; pauseSeconds = plan.pauseSeconds
+        for actor in plan.actors {
+            try XCTContext.runActivity(named: actor.persona + " • " + actor.scenario) { _ in
+                app = XCUIApplication()
+                app.launchArguments = ["--replay-bot"]
+                app.launchEnvironment = ["BTGO_REPLAY_BOT_RUN_ID": plan.runID,
+                    "BTGO_REPLAY_BOT_PERSONA": actor.persona, "BTGO_REPLAY_BOT_SCENARIO": actor.scenario,
+                    "BTGO_REPLAY_BOT_DEVICE_ID": actor.deviceID, "BTGO_REPLAY_BOT_USER_ID": actor.userID,
+                    "BTGO_REPLAY_BOT_EXPERIMENT_MODE": actor.experimentMode]
+                app.launch(); pause(2)
+                if actor.scenario.hasPrefix("onboarding") {
+                    tap("Open a business account")
+                    XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 15))
+                    var abandoned = false
+                    for _ in 0..<24 {
+                        if app.buttons["Sign and confirm account"].exists { break }
+                        if app.buttons["Capture document"].exists {
+                            pause(2); tap("Capture document")
+                            if actor.scenario.contains("glare") {
+                                XCTAssertTrue(app.staticTexts["We could not read the document. Avoid reflections and try again."].exists)
+                                pause(4); attach(actor.persona + " document glare")
+                                if actor.scenario == "onboarding_glare_abandon" {
+                                    tap("Save and exit"); abandoned = true; break
+                                }
+                                tap("Capture document")
+                            }
+                        } else { tap("Continue") }
+                    }
+                    if !abandoned {
+                        tap("Sign and confirm account")
+                        XCTAssertTrue(app.staticTexts["Welcome to BT Go"].exists)
+                        pause(2); tap("Go to my account")
+                        if app.buttons["Finish optional setup"].exists {
+                            tap("Finish optional setup"); pause(2)
+                            tap(actor.scenario == "onboarding_success" ? "Save optional preferences" : "Do this later")
+                        }
+                        if actor.scenario == "onboarding_success" { transfer("transfer_success") }
+                    }
+                } else {
+                    tap("Log in to demo"); tap("Unlock demo"); transfer(actor.scenario)
+                }
+                tap("Demo controls"); tap("Finish bot session")
+                RunLoop.current.run(until: Date().addingTimeInterval(plan.settleSeconds))
+                tap("Flush events and replay"); pause(2)
+                let diagnostic = app.staticTexts["replay_bot_diagnostics"]
+                XCTAssertTrue(diagnostic.exists)
+                let raw = diagnostic.label
+                let diagnosticData = try XCTUnwrap(raw.data(using: .utf8))
+                let values = try XCTUnwrap(JSONSerialization.jsonObject(with: diagnosticData) as? [String: Any])
+                XCTAssertEqual(values["actual_sdk_device_id"] as? String, actor.deviceID)
+                XCTAssertGreaterThan((values["actual_sdk_session_id"] as? NSNumber)?.int64Value ?? -1, 0)
+                if actor.scenario.hasPrefix("onboarding") {
+                    XCTAssertEqual(values["actual_experiment_mode"] as? String, actor.experimentMode == "remote" ? "remote" : "preview")
+                }
+                let report = XCTAttachment(data: diagnosticData, uniformTypeIdentifier: "public.json")
+                report.name = "ReplayBot-" + actor.persona + ".json"; report.lifetime = .keepAlways; add(report)
+                attach(actor.persona + " completed")
+                app.terminate()
+            }
+        }
+    }
+}

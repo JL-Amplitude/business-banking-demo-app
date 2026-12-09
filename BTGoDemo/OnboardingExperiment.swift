@@ -21,7 +21,7 @@ final class OnboardingExperiment {
     private var firstTransfer = false
     private var intentID = ""
     private var intentStarted = Date()
-    private let storageKey = "btgo_onboarding_experiment_v1"
+    private let storageKey = ReplayBotContext.current.map { "btgo_onboarding_experiment_" + $0.instanceName } ?? "btgo_onboarding_experiment_v1"
     private init() {
         guard let state = UserDefaults.standard.dictionary(forKey: storageKey),
               state["mode"] as? String == "remote", let savedVariant = state["variant"] as? String,

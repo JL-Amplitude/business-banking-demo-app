@@ -1441,6 +1441,32 @@
         "experiment_key": "SDK iteration key (exp-1 for initial run)"
       },
       "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "Replay Bot Session Started",
+      "category": "demo_automation",
+      "trigger": "One second after the automated actor\u2019s first visible screen, to aid session search. Recording availability requires native verification.",
+      "properties": {
+        "replay_bot": "boolean, true only in simulator bot sessions",
+        "replay_bot_run_id": "opaque string",
+        "replay_bot_persona": "controlled actor label",
+        "replay_bot_scenario": "controlled scenario enum",
+        "replay_bot_experiment_mode": "remote | control | treatment"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "Replay Bot Session Completed",
+      "category": "demo_automation",
+      "trigger": "The UI actor has completed its scripted path; SDK flush follows. This does not assert server replay indexing.",
+      "properties": {
+        "replay_bot": "boolean, true only in simulator bot sessions",
+        "replay_bot_run_id": "opaque string",
+        "replay_bot_persona": "controlled actor label",
+        "replay_bot_scenario": "controlled scenario enum",
+        "replay_bot_experiment_mode": "remote | control | treatment"
+      },
+      "owner": "Demo Solution Engineering"
     }
   ],
   "identity_policy": {
@@ -1504,5 +1530,13 @@
   },
   "governance_status": "Observed events and their property types added to main plan on December 9, 2026. Transfer Failed documented and marked official. Shared transfer_id documented with regex validation. Required-field rules below are the local contract; required flags were not globally enabled in Amplitude.",
   "experiment_extension": "Docs/EXPERIMENT.md",
-  "experiment_flag_key": "btgo-guided-onboarding"
+  "experiment_flag_key": "btgo-guided-onboarding",
+  "replay_bot_extension": "Docs/REPLAY_BOT.md",
+  "replay_bot_common_properties": {
+    "replay_bot": "boolean, true only in simulator bot sessions",
+    "replay_bot_run_id": "opaque string",
+    "replay_bot_persona": "controlled actor label",
+    "replay_bot_scenario": "controlled scenario enum",
+    "replay_bot_experiment_mode": "remote | control | treatment"
+  }
 }

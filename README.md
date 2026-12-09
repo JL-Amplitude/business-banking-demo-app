@@ -79,3 +79,9 @@ The approved 21-step control / 18-step treatment experiment is implemented and r
 Run `./topup.sh` to fill the gap from the last successful execution through the current time, including the elapsed part of today. It continues users, events, simulated AppsFlyer attribution, feedback, AI snapshots and experiment outcomes while preserving the original demo story. Use `./topup.sh --dry-run` for an offline preview.
 
 See [the top-up guide](Docs/TOPUP.md) for credentials, checkpoints, exports, interrupted-run recovery and the native AI processing boundary. Keep the existing local `Data/` folder and its receipts; it is deliberately excluded from Git.
+
+## Native Session Replay bot
+
+Run `./replaybot.sh` to drive seven real current Simulator sessions covering onboarding success, document-glare recovery/abandonment, payment success, timeout retry/abandonment and repeat payments. The actual SDK creates the recordings and event joins; nothing is backdated. Use `./replaybot.sh --plan-only` to inspect actors without sending data.
+
+The default uses real remote experiment assignment. Explicit control/treatment previews record the UI but remain excluded from experiment exposures and metrics. Reports and recording links are written under ignored `Data/ReplayBot/`. See [the replay bot guide](Docs/REPLAY_BOT.md) for all options, user identity behavior, finding recordings from charts and privacy boundaries.

@@ -12,6 +12,7 @@ private final class ActionButton: UIButton {
 
 /// All banking operations are local simulations. No real credentials or banking APIs.
 final class BankingController: UIViewController {
+    private var botSessionMarked = false
     private var stack = UIStackView()
     private var scroll = UIScrollView()
     private var footer = UIStackView()
@@ -47,7 +48,20 @@ final class BankingController: UIViewController {
         super.viewDidLoad()
         if ProcessInfo.processInfo.arguments.contains("--ui-testing") { Analytics.shared.setCollection(false) }
         if ProcessInfo.processInfo.arguments.contains("--ui-testing") { OnboardingExperiment.shared.preview = "control" }
+        if let bot = ReplayBotContext.current {
+            outcome = bot.failureMode
+            OnboardingExperiment.shared.preview = bot.preview
+        }
         welcome()
+    }
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard ReplayBotContext.current != nil, !botSessionMarked else { return }
+        botSessionMarked = true
+        // Wait for the first visible replay frame before the searchable run marker.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            Analytics.shared.track("Replay Bot Session Started")
+        }
     }
     private func render(_ name: String, subtitle: String? = nil, dark: Bool = false) {
         page = name
@@ -392,6 +406,26 @@ final class BankingController: UIViewController {
         let previous = returnTo ?? page
         render("Demo controls", subtitle: "Create a repeatable investigation. All failures are simulated.")
         info("SDK: " + Analytics.shared.status)
+        if let bot = ReplayBotContext.current {
+            var diagnostics = bot.properties
+            diagnostics["actual_sdk_device_id"] = Analytics.shared.client?.getDeviceId() ?? ""
+            diagnostics["actual_sdk_session_id"] = Analytics.shared.client?.getSessionId() ?? -1
+            diagnostics["actual_user_id"] = Analytics.shared.client?.getUserId() ?? ""
+            diagnostics["actual_variant"] = OnboardingExperiment.shared.variant
+            diagnostics["actual_experiment_mode"] = OnboardingExperiment.shared.mode
+            diagnostics["analytics_status"] = Analytics.shared.status
+            if let data = try? JSONSerialization.data(withJSONObject: diagnostics, options: [.sortedKeys]),
+               let text = String(data: data, encoding: .utf8) {
+                let diagnostic = label(text, size: 10, sensitive: true)
+                diagnostic.accessibilityIdentifier = "replay_bot_diagnostics"
+                stack.addArrangedSubview(diagnostic)
+            }
+            stack.addArrangedSubview(button("Finish bot session", secondary: true) { [weak self] in
+                Analytics.shared.track("Replay Bot Session Completed")
+                Analytics.shared.flush()
+                self?.info("Bot session marked complete")
+            })
+        }
         card("Onboarding experiment", OnboardingExperiment.shared.summary + "\nPreview modes are excluded from experiment statistics. Selection applies to the next new application.", icon: "testtube.2")
         for mode in ["Remote 50/50", "Preview control", "Preview treatment"] {
             let preview = mode == "Remote 50/50" ? nil : (mode == "Preview control" ? "control" : "treatment")

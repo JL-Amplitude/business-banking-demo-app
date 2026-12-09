@@ -388,16 +388,24 @@ final class BankingController: UIViewController {
             })
         }
     }
-    private func controls() {
-        let previous = page
+    private func controls(returnTo: String? = nil) {
+        let previous = returnTo ?? page
         render("Demo controls", subtitle: "Create a repeatable investigation. All failures are simulated.")
         info("SDK: " + Analytics.shared.status)
         card("Onboarding experiment", OnboardingExperiment.shared.summary + "\nPreview modes are excluded from experiment statistics. Selection applies to the next new application.", icon: "testtube.2")
         for mode in ["Remote 50/50", "Preview control", "Preview treatment"] {
-            stack.addArrangedSubview(button(mode, secondary: true) { [weak self] in
-                OnboardingExperiment.shared.preview = mode == "Remote 50/50" ? nil : (mode == "Preview control" ? "control" : "treatment")
-                self?.info("Next application: " + mode)
-            })
+            let preview = mode == "Remote 50/50" ? nil : (mode == "Preview control" ? "control" : "treatment")
+            let selected = OnboardingExperiment.shared.preview == preview
+            let option = button(mode, secondary: true) { [weak self] in
+                OnboardingExperiment.shared.preview = preview
+                self?.controls(returnTo: previous)
+            }
+            var configuration = option.configuration
+            configuration?.title = (selected ? "✓ " : "") + mode
+            option.configuration = configuration
+            option.accessibilityLabel = mode
+            option.accessibilityValue = selected ? "Selected" : "Not selected"
+            stack.addArrangedSubview(option)
         }
         card("Current analytics identity", Analytics.shared.identityDescription, icon: "person.crop.circle", sensitive: true)
         for option in ["Success", "Document glare", "Network timeout", "Bank rejected", "Authentication failed"] {

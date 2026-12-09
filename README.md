@@ -22,7 +22,7 @@ The API key is read from the built Info.plist using an ignored xcconfig. No serv
 
 ## Amplitude implementation
 
-- Unified Swift SDK initializes Analytics, Session Replay and the Experiment client. Experiment is bundled; no fake experiment or real flag deployment is configured.
+- Unified Swift SDK initializes Analytics, Session Replay and the Experiment client. The approved onboarding feature experiment uses the deployed `btgo-guided-onboarding` flag.
 - Autocapture: sessions, app lifecycle, screen views, element interactions and frustration signals. Network autocapture is intentionally off.
 - Custom critical events support meaningful funnels. `Screen Viewed` is a semantic supplement because a single UIKit controller renders the demo screens.
 - `EventPolicy` removes raw autocapture text, accessibility labels and hierarchy; only controlled `demo.*` control identifiers and the SDK-generated replay join key survive. Custom event properties pass a strict allowlist.
@@ -73,3 +73,9 @@ UI tests cover onboarding recovery, transfers, privacy switches, and a live SDK 
 ## Onboarding feature experiment
 
 The approved 21-step control / 18-step treatment experiment is implemented and running with remote 50/50 allocation. See [the experiment guide](Docs/EXPERIMENT.md) for presenter controls, metrics, historical simulation, validation and the duration-denominator limitation.
+
+## Daily dataset top-up
+
+Run `./topup.sh` to fill the gap from the last successful execution through the current time, including the elapsed part of today. It continues users, events, simulated AppsFlyer attribution, feedback, AI snapshots and experiment outcomes while preserving the original demo story. Use `./topup.sh --dry-run` for an offline preview.
+
+See [the top-up guide](Docs/TOPUP.md) for credentials, checkpoints, exports, interrupted-run recovery and the native AI processing boundary. Keep the existing local `Data/` folder and its receipts; it is deliberately excluded from Git.

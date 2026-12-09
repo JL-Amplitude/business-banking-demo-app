@@ -37,6 +37,8 @@ final class Analytics {
                 }, trackingOptions: tracking,
                 autocapture: [.sessions, .appLifecycles, .screenViews, .elementInteractions, .frustrationInteractions],
                 enableAutoCaptureRemoteConfig: false),
+            experimentConfig: ExperimentPlugin.Config(fetchTimeoutMillis: 4000, retryFetchOnFailure: false,
+                automaticExposureTracking: false, automaticFetchOnAmplitudeIdentityChange: false),
             sessionReplayConfig: SessionReplayPlugin.Config(sampleRate: 1, maskLevel: .conservative,
                 enableRemoteConfig: false, captureWebViews: false))
         client?.add(plugin: PrivacyPlugin())
@@ -67,11 +69,14 @@ final class Analytics {
     }
     var identityDescription: String { client?.getUserId() ?? "Anonymous device" }
     func useHistoricalCustomer() {
+        OnboardingExperiment.shared.reset()
         client?.reset()
         UserDefaults.standard.set("btgo_customer_00_000", forKey: "demo_user_id")
         login()
     }
     func newProspect() {
+        OnboardingExperiment.shared.reset()
+        client?.experiment?.clear()
         client?.reset()
         UserDefaults.standard.removeObject(forKey: "demo_user_id")
         track("Demo Identity Reset")

@@ -33,16 +33,20 @@ final class BankingController: UIViewController {
     private var validationLabel: UILabel?
     private var selectedBeneficiary = "Demo Studio SRL"
     private var selectedPackage = "Business Start"
-    private let onboardingSteps = [
+    private let controlSteps = [
         "Before You Start", "Company Identifier", "Personal Details", "Terms and Consents",
         "Identity Document", "Video Verification", "Security PIN", "Company Contact",
         "SMS Verification", "Email Verification", "Company Details", "Registered Office",
         "Annual Turnover", "Source of Funds", "Business Operations", "Trading Countries",
         "Account Currencies", "Business Package", "Card Delivery", "Account Alerts", "Document Signing"
     ]
+    private var onboardingSteps: [String] {
+        OnboardingExperiment.shared.treatment ? controlSteps.filter { !OnboardingExperiment.optionalSteps.contains($0) } : controlSteps
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
         if ProcessInfo.processInfo.arguments.contains("--ui-testing") { Analytics.shared.setCollection(false) }
+        if ProcessInfo.processInfo.arguments.contains("--ui-testing") { OnboardingExperiment.shared.preview = "control" }
         welcome()
     }
     private func render(_ name: String, subtitle: String? = nil, dark: Bool = false) {
@@ -141,7 +145,10 @@ final class BankingController: UIViewController {
             guard let self else { return }
             Analytics.shared.newProspect(); self.onboardingID = UUID().uuidString; self.onboardingIndex = 0; self.onboardingAttempt = 0; self.started = Date()
             Analytics.shared.track("Onboarding Started", ["onboarding_id": self.onboardingID, "entry_point": "welcome"])
-            self.onboarding()
+            self.render("Preparing your application", subtitle: "Finding your guided onboarding experience…")
+            OnboardingExperiment.shared.resolve(intent: self.onboardingID) { [weak self] in
+                self?.onboarding(); OnboardingExperiment.shared.expose()
+            }
         }
         cta("Log in to demo", secondary: true) { [weak self] in self?.login() }
     }
@@ -158,6 +165,10 @@ final class BankingController: UIViewController {
         quick.addArrangedSubview(button("Pay") { [weak self] in self?.beginTransfer() })
         quick.addArrangedSubview(button("Payments", secondary: true) { [weak self] in self?.payments() })
         stack.addArrangedSubview(quick)
+        if OnboardingExperiment.shared.pendingSetup {
+            card("Finish setting up your business", "Your account is active. Set your card delivery and optional payment alerts whenever you are ready.", icon: "checklist")
+            stack.addArrangedSubview(button("Finish optional setup", secondary: true) { [weak self] in self?.optionalSetup() })
+        }
         card("Business Start", "Your everyday banking, together. Accounts, cards and payments.", icon: "sparkles")
         card("Invoices & business tools", "Manage your cash flow and keep your business moving.", icon: "doc.text")
         cta("Home  •  Payments  •  Accounts  •  Cards", secondary: true) { [weak self] in self?.payments() }
@@ -170,11 +181,14 @@ final class BankingController: UIViewController {
         Analytics.shared.track("Onboarding Step Viewed", onboardProps())
         switch step {
         case "Before You Start": card("Ready in a few steps", "Have your identity document and company details ready. You must be an authorized representative.", icon: "checklist")
-        case "Company Identifier": field("Company tax identifier", value: "DEMO-100024")
+        case "Company Identifier":
+            if OnboardingExperiment.shared.treatment { card("Before you begin", "Have your identity document and company details ready. You must be an authorized representative.", icon: "checklist") }
+            field("Company tax identifier", value: "DEMO-100024")
         case "Personal Details": field("Full name", value: "Alex Demo"); field("Email", value: "alex@example.invalid")
         case "Terms and Consents": card("Review and accept", "I accept the demo terms and privacy notice. No real account will be created.", icon: "checkmark.shield")
         case "Identity Document":
-            card("Photograph your identity card", "Use good lighting. Keep all four corners visible.", icon: "person.text.rectangle")
+            card("Photograph your identity card", OnboardingExperiment.shared.treatment ? "Avoid direct light and reflections. Place the card on a dark surface, tilt it slightly and keep all four corners inside the frame. Preview and recapture if any detail is unclear." : "Use good lighting. Keep all four corners visible.", icon: "person.text.rectangle")
+            if OnboardingExperiment.shared.treatment { card("Glare-free capture", "① Flat surface  ② No reflections  ③ All corners visible", icon: "viewfinder") }
             card("DEMO IDENTITY DOCUMENT", "Alex Demo • Document DEMO-0001", icon: "person.crop.rectangle", sensitive: true)
             info("The capture area is excluded from Session Replay.")
         case "Video Verification":
@@ -193,7 +207,7 @@ final class BankingController: UIViewController {
         case "Business Package":
             for name in ["Business Start", "Business Plus"] { stack.addArrangedSubview(button("Choose \(name)", secondary: true) { [weak self] in self?.selectedPackage = name; self?.info("Package selected") }) }
         case "Card Delivery": field("Card delivery address", value: "1 Demo Street, Cluj-Napoca")
-        case "Account Alerts": card("Stay informed", "Payment updates and security notifications enabled.", icon: "bell.badge")
+        case "Account Alerts": card("Stay informed", "Choose optional payment updates. Essential security notifications always stay enabled.", icon: "bell.badge")
         default:
             card("Review your documents", "Business account agreement\nServices and pricing\nPrivacy information", icon: "signature")
             card("DEMO CONTRACT", "Alex Demo • Demo Studio SRL • DEMO-100024", icon: "doc.richtext", sensitive: true)
@@ -208,7 +222,8 @@ final class BankingController: UIViewController {
     }
     private func onboardProps() -> [String: Any] {
         ["onboarding_id": onboardingID, "step_name": onboardingSteps[onboardingIndex], "step_index": onboardingIndex + 1,
-         "attempt_number": onboardingAttempt + 1, "package_name": selectedPackage]
+         "attempt_number": onboardingAttempt + 1, "package_name": selectedPackage,
+         "experiment_variant": OnboardingExperiment.shared.variant, "experiment_mode": OnboardingExperiment.shared.mode, "step_count": onboardingSteps.count]
     }
     private func completeOnboardingStep() {
         let step = onboardingSteps[onboardingIndex]
@@ -216,19 +231,30 @@ final class BankingController: UIViewController {
             onboardingAttempt += 1
             Analytics.shared.track("Identity Verification Failed", onboardProps().merging(["error_code": "document_glare", "recoverable": true, "latency_ms": 3200]) { a, _ in a })
             info("We could not read the document. Avoid reflections and try again.", error: true)
+            if OnboardingExperiment.shared.treatment { info("Move away from direct light, tilt the card and retake the photo.") }
             return
         }
         if step == "Identity Document" || step == "Video Verification" {
             Analytics.shared.track("Identity Verification Completed", onboardProps().merging(["verification_type": step == "Identity Document" ? "document" : "liveness"]) { a, _ in a })
         }
+        OnboardingExperiment.shared.stepCompleted(step)
         Analytics.shared.track("Onboarding Step Completed", onboardProps())
         if onboardingIndex == onboardingSteps.count - 1 {
+            guard OnboardingExperiment.shared.requiredChecksPassed else { info("Complete all required verification, company, consent and signing steps before activation.", error: true); return }
             Analytics.shared.login(newAccount: true, properties: ["onboarding_id": onboardingID, "package_name": selectedPackage])
             Analytics.shared.track("Account Activated", ["onboarding_id": onboardingID, "duration_seconds": Int(Date().timeIntervalSince(started))])
+            OnboardingExperiment.shared.activate(duration: Int(Date().timeIntervalSince(started)))
             render("Welcome to BT Go", subtitle: "Your demo account is ready.")
             card("All set for business", "Explore your account and make your first demo payment.", icon: "checkmark.seal.fill")
             cta("Go to my account") { [weak self] in self?.home() }
         } else { onboardingIndex += 1; onboardingAttempt = 0; onboarding() }
+    }
+    private func optionalSetup() {
+        render("Finish setting up your business", subtitle: "Optional preferences • Your account is already active")
+        field("Card delivery address", value: "1 Demo Street, Cluj-Napoca")
+        card("Optional payment alerts", "Payment updates enabled. Essential security notifications always stay enabled.", icon: "bell.badge")
+        cta("Save optional preferences") { [weak self] in OnboardingExperiment.shared.finishSetup(); self?.home() }
+        cta("Do this later", secondary: true) { [weak self] in self?.home() }
     }
     private func beginTransfer() {
         transferID = UUID().uuidString; transferStep = 0; attempt = 0; authenticationAttempt = 0; failed = false; repeatPayment = false; paymentMode = "instant"; started = Date()
@@ -325,6 +351,7 @@ final class BankingController: UIViewController {
             }
         } else {
             Analytics.shared.track("Transfer Completed", transferProps().merging(["duration_seconds": Int(Date().timeIntervalSince(started)), "latency_ms": 850, "transfer_status": "completed"]) { a, _ in a })
+            OnboardingExperiment.shared.transferCompleted()
             render("Payment processed", subtitle: "Your demo transfer has been completed.")
             card("You're all done", "View your payment details or return to your account.", icon: "checkmark.circle.fill")
             cta("Go to payments") { [weak self] in self?.payments() }
@@ -365,6 +392,13 @@ final class BankingController: UIViewController {
         let previous = page
         render("Demo controls", subtitle: "Create a repeatable investigation. All failures are simulated.")
         info("SDK: " + Analytics.shared.status)
+        card("Onboarding experiment", OnboardingExperiment.shared.summary + "\nPreview modes are excluded from experiment statistics. Selection applies to the next new application.", icon: "testtube.2")
+        for mode in ["Remote 50/50", "Preview control", "Preview treatment"] {
+            stack.addArrangedSubview(button(mode, secondary: true) { [weak self] in
+                OnboardingExperiment.shared.preview = mode == "Remote 50/50" ? nil : (mode == "Preview control" ? "control" : "treatment")
+                self?.info("Next application: " + mode)
+            })
+        }
         card("Current analytics identity", Analytics.shared.identityDescription, icon: "person.crop.circle", sensitive: true)
         for option in ["Success", "Document glare", "Network timeout", "Bank rejected", "Authentication failed"] {
             stack.addArrangedSubview(button((option == outcome ? "✓ " : "") + option, secondary: true) { [weak self] in self?.outcome = option; self?.controls() })

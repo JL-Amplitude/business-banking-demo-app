@@ -1349,6 +1349,98 @@
         "tracking_plan_version"
       ],
       "property_rules": {}
+    },
+    {
+      "name": "[Experiment Demo] Onboarding Started",
+      "category": "experiment",
+      "trigger": "Approved feature-experiment companion outcome; see Docs/EXPERIMENT.md.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "experiment_key": "string",
+        "experiment_variant": "control | treatment",
+        "experiment_mode": "remote | preview | fallback",
+        "experiment_dataset": "live | historical_simulation | schema_validation",
+        "onboarding_id": "opaque string"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "[Experiment Demo] Verification Completed",
+      "category": "experiment",
+      "trigger": "Approved feature-experiment companion outcome; see Docs/EXPERIMENT.md.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "experiment_key": "string",
+        "experiment_variant": "control | treatment",
+        "experiment_mode": "remote | preview | fallback",
+        "experiment_dataset": "live | historical_simulation | schema_validation",
+        "onboarding_id": "opaque string",
+        "within_24h": "boolean"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "[Experiment Demo] Onboarding Completed",
+      "category": "experiment",
+      "trigger": "Approved feature-experiment companion outcome; see Docs/EXPERIMENT.md.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "experiment_key": "string",
+        "experiment_variant": "control | treatment",
+        "experiment_mode": "remote | preview | fallback",
+        "experiment_dataset": "live | historical_simulation | schema_validation",
+        "onboarding_id": "opaque string",
+        "within_24h": "boolean",
+        "required_checks_passed": "boolean",
+        "duration_seconds": "number"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "[Experiment Demo] First Transfer Completed",
+      "category": "experiment",
+      "trigger": "Approved feature-experiment companion outcome; see Docs/EXPERIMENT.md.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "experiment_key": "string",
+        "experiment_variant": "control | treatment",
+        "experiment_mode": "remote | preview | fallback",
+        "experiment_dataset": "live | historical_simulation | schema_validation",
+        "onboarding_id": "opaque string",
+        "within_7d": "boolean"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "[Experiment Demo] Optional Setup Completed",
+      "category": "experiment",
+      "trigger": "Approved feature-experiment companion outcome; see Docs/EXPERIMENT.md.",
+      "properties": {
+        "demo_data": "boolean",
+        "data_source": "string",
+        "experiment_key": "string",
+        "experiment_variant": "control | treatment",
+        "experiment_mode": "remote | preview | fallback",
+        "experiment_dataset": "live | historical_simulation | schema_validation",
+        "onboarding_id": "opaque string",
+        "within_7d": "boolean"
+      },
+      "owner": "Demo Solution Engineering"
+    },
+    {
+      "name": "$exposure",
+      "category": "experiment",
+      "trigger": "SDK explicit exposure after remote assigned onboarding screen renders. No preview/fallback exposures.",
+      "properties": {
+        "flag_key": "btgo-guided-onboarding",
+        "variant": "control | treatment",
+        "experiment_key": "SDK iteration key (exp-1 for initial run)"
+      },
+      "owner": "Demo Solution Engineering"
     }
   ],
   "identity_policy": {
@@ -1410,5 +1502,7 @@
     "remote_overrides": false,
     "validated_live": "Selector-based UIButton targets used so native element interaction autocapture can observe UIControl actions."
   },
-  "governance_status": "Observed events and their property types added to main plan on December 9, 2026. Transfer Failed documented and marked official. Shared transfer_id documented with regex validation. Required-field rules below are the local contract; required flags were not globally enabled in Amplitude."
+  "governance_status": "Observed events and their property types added to main plan on December 9, 2026. Transfer Failed documented and marked official. Shared transfer_id documented with regex validation. Required-field rules below are the local contract; required flags were not globally enabled in Amplitude.",
+  "experiment_extension": "Docs/EXPERIMENT.md",
+  "experiment_flag_key": "btgo-guided-onboarding"
 }

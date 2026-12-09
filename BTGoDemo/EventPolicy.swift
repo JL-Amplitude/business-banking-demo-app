@@ -10,7 +10,9 @@ enum EventPolicy {
         "network_type", "payment_provider", "exit_reason", "retry_reason", "field_name", "transfer_status",
         "authentication_method", "authentication_attempt", "verification_provider", "screen_name",
         "feedback_text", "feedback_rating", "product_area", "replay_enabled", "demo_data", "data_source",
-        "tracking_plan_version", replayKey
+        "tracking_plan_version", "flag_key", "variant", "experiment_key", "experiment_variant",
+        "experiment_mode", "experiment_dataset", "required_checks_passed", "within_24h", "within_7d",
+        "step_count", replayKey
     ]
     static func sanitize(_ properties: [String: Any], autocaptured: Bool) -> [String: Any] {
         if autocaptured {

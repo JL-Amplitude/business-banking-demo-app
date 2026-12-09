@@ -69,3 +69,7 @@ swiftc BTGoDemo/EventPolicy.swift Tests/PrivacyPolicyChecks.swift -o /tmp/btgo-p
 ```
 
 UI tests cover onboarding recovery, transfers, privacy switches, and a live SDK smoke journey. The live smoke test intentionally sends synthetic data and records a current demo replay when project replay collection is available. Tests prefixed with the normal UI-testing launch argument opt out after initialization; use the live smoke test to validate actual uploads.
+
+## Onboarding feature experiment
+
+The approved 21-step control / 18-step treatment experiment is implemented and running with remote 50/50 allocation. See [the experiment guide](Docs/EXPERIMENT.md) for presenter controls, metrics, historical simulation, validation and the duration-denominator limitation.

@@ -23,6 +23,46 @@ final class BTGoDemoUITests: XCTestCase {
         tap("Go to my account")
         XCTAssertTrue(app.buttons["Pay"].exists)
     }
+    func testTreatmentDefersOptionalSetupUntilAfterActivation() {
+        tap("Demo controls"); tap("Preview treatment"); tap("Back to scenario")
+        tap("Open a business account")
+        XCTAssertTrue(app.staticTexts["Step 1 of 18 • Your business account"].exists)
+        XCTAssertTrue(app.staticTexts["Before you begin"].exists)
+        for _ in 0..<3 { tap("Continue") }
+        XCTAssertTrue(app.staticTexts["Glare-free capture"].exists)
+        let capture = XCTAttachment(screenshot: app.screenshot()); capture.name = "Treatment document guidance"; capture.lifetime = .keepAlways; add(capture)
+        tap("Capture document")
+        for _ in 0..<13 { tap("Continue") }
+        tap("Sign and confirm account"); tap("Go to my account")
+        XCTAssertTrue(app.buttons["Finish optional setup"].exists)
+        tap("Finish optional setup")
+        XCTAssertTrue(app.staticTexts["Optional preferences • Your account is already active"].exists)
+        tap("Do this later"); tap("Finish optional setup"); tap("Save optional preferences")
+        XCTAssertFalse(app.buttons["Finish optional setup"].exists)
+    }
+    func testLiveExperimentExposureAndCompletion() {
+        app.terminate(); app.launchArguments = []; app.launch()
+        tap("Demo controls"); tap("Remote 50/50"); tap("Back to scenario"); tap("Open a business account")
+        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 15))
+        // Both actual remote variants must retain all mandatory steps and reach activation.
+        for _ in 0..<23 {
+            if app.buttons["Sign and confirm account"].exists { break }
+            if app.buttons["Capture document"].exists { tap("Capture document") } else { tap("Continue") }
+        }
+        tap("Sign and confirm account")
+        XCTAssertTrue(app.staticTexts["Welcome to BT Go"].exists)
+        tap("Go to my account"); tap("Demo controls")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "remote •")).firstMatch.exists)
+        tap("Flush events and replay")
+        app.terminate(); app.launchArguments = []; app.launch()
+        tap("Log in to demo"); tap("Unlock demo")
+        tap("Pay"); tap("Demo Studio SRL"); tap("Review payment"); tap("Sign payment"); tap("Confirm demo authentication")
+        XCTAssertTrue(app.staticTexts["Payment processed"].exists)
+        tap("Demo controls")
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "remote •")).firstMatch.exists)
+        tap("Flush events and replay")
+        RunLoop.current.run(until: Date().addingTimeInterval(8))
+    }
     func testTransferTimeoutRetryRepeatAndValidation() {
         tap("Demo controls"); tap("Network timeout"); tap("Start at home")
         tap("Pay"); tap("Demo Studio SRL")

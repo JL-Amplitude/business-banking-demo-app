@@ -8,6 +8,8 @@ import Foundation
         precondition(auto.count == 2 && auto["control_id"] as? String == "demo.review_payment")
         let invalid = EventPolicy.sanitize(["[Amplitude] Target Accessibility Identifier": "customer.private@example.invalid"], autocaptured: true)
         precondition(invalid.isEmpty)
+        let exposure = EventPolicy.sanitize(["flag_key": "btgo-guided-onboarding", "variant": "treatment", "experiment_key": "exp-1", "iban": "CANARY_SECRET_IBAN"], autocaptured: false)
+        precondition(exposure.count == 3 && exposure["experiment_key"] as? String == "exp-1")
         let serialized = String(data: try! JSONSerialization.data(withJSONObject: [clean, auto]), encoding: .utf8)!
         precondition(!serialized.contains("CANARY_SECRET"))
         print("PASS: custom-event allowlist, autocapture text removal, controlled IDs, replay join preservation, and sensitive canary exclusion.")
